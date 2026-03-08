@@ -1,0 +1,60 @@
+{
+  "name": "lumynui",
+  "version": "1.0.0",
+  "description": "Beautiful React components",
+  "license": "MIT",
+  "author": "Ahmed Touchane <ahmedtouchane18@gmail.com>",
+  "homepage": "https://github.com/AhmedTouchane/lumynui",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ahmedtou05/lumynui.git"
+  },
+  "keywords": ["react", "components", "ui", "nextjs", "tailwind"],
+
+  "scripts": {
+    "build": "bunchee && node scripts/copy-styles.mjs",
+    "dev": "bunchee --watch",
+    "type-check": "tsc --noEmit",
+    "format": "prettier --write .",
+    "dev:website": "turbo run dev --filter=website",
+    "test": "playwright test"
+  },
+
+  "files": ["dist", "src"],
+
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.js"
+      }
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  
+  "peerDependencies": {
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "bunchee": "6.3.3",
+    "prettier": "^3.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "turbo": "^1.6.0",
+    "typescript": "^5.0.0"
+  },
+  
+  "packageManager": "pnpm@10.27.0"
+}
